@@ -27,12 +27,12 @@
 <div id="stage"></div>
 <div id="mark">andreas bartelmess</div>
 <script>
-const IMGS = [{"d":"bilder/neuer-standard-01.jpg","w":1200,"h":800},{"d":"bilder/goldbeck-kirchberg.jpg","w":1200,"h":800},{"d":"bilder/hugo-hower-riesling-achat.jpg","w":800,"h":1200},{"d":"bilder/lehnhardt-5815.jpg","w":800,"h":1200},{"d":"bilder/lehnhardt-5867.jpg","w":800,"h":1200},{"d":"bilder/lehnhardt-5909.jpg","w":800,"h":1200},{"d":"bilder/lehnhardt-6070.jpg","w":800,"h":1200},{"d":"bilder/lehnhardt-6093.jpg","w":800,"h":1200},{"d":"bilder/lehnhardt-6129.jpg","w":800,"h":1200},{"d":"bilder/lehnhardt-6441.jpg","w":1200,"h":800},{"d":"bilder/neuer-standard-02.jpg","w":1200,"h":800},{"d":"bilder/neuer-standard-03.jpg","w":1200,"h":800},{"d":"bilder/portrait-01.jpg","w":960,"h":1200},{"d":"bilder/reddy-00.jpg","w":667,"h":1000},{"d":"bilder/reddy-01.jpg","w":1000,"h":667},{"d":"bilder/reddy-04.jpg","w":731,"h":1000},{"d":"bilder/reddy-05.jpg","w":1000,"h":676},{"d":"bilder/reddy-17.jpg","w":1000,"h":621},{"d":"bilder/reddy-18.jpg","w":717,"h":1000},{"d":"bilder/reddy-24.jpg","w":667,"h":1000},{"d":"bilder/reddy-25.jpg","w":667,"h":1000},{"d":"bilder/reddy-26.jpg","w":667,"h":1000},{"d":"bilder/reddy-27.jpg","w":1000,"h":667}];
+const IMGS = [{"d":"bilder/neuer-standard-01.jpg","w":1200,"h":800},{"d":"bilder/neuer-standard-02.jpg","w":1200,"h":800},{"d":"bilder/neuer-standard-03.jpg","w":1200,"h":800},{"d":"bilder/lehnhardt-6093.jpg","w":800,"h":1200},{"d":"bilder/hugo-hower-7298.jpg","w":800,"h":1200},{"d":"bilder/portrait-bonn.jpg","w":900,"h":1200},{"d":"bilder/reddy-26.jpg","w":667,"h":1000},{"d":"bilder/reddy-27.jpg","w":1000,"h":667},{"d":"bilder/hugo-hower-riesling-achat.jpg","w":800,"h":1200},{"d":"bilder/lehnhardt-5909.jpg","w":800,"h":1200},{"d":"bilder/reddy-00.jpg","w":667,"h":1000},{"d":"bilder/reddy-01.jpg","w":1000,"h":667},{"d":"bilder/reddy-04.jpg","w":731,"h":1000},{"d":"bilder/reddy-05.jpg","w":1000,"h":676},{"d":"bilder/reddy-17.jpg","w":1000,"h":621},{"d":"bilder/reddy-18.jpg","w":717,"h":1000},{"d":"bilder/reddy-24.jpg","w":667,"h":1000},{"d":"bilder/reddy-25.jpg","w":667,"h":1000}];
 const stage=document.getElementById('stage');
 const mod=(a,n)=>((a%n)+n)%n;
 const smooth=t=>t*t*(3-2*t);
 // deterministic rng
-let _s=20261103; const rnd=()=>{_s=(_s*1664525+1013904223)&0x7fffffff;return _s/0x7fffffff;};
+let _s=20270157; const rnd=()=>{_s=(_s*1664525+1013904223)&0x7fffffff;return _s/0x7fffffff;};
 
 let BASE, PAD, W, H, base=[], pool=[], cnx, cny;
 let px=0,py=0, vx=0,vy=0, dragging=false,lastX,lastY,lastT;
@@ -46,7 +46,7 @@ function torOverlap(a,b){
 
 function pack(){
   // sizes (preserve aspect ratio; vary footprint for asymmetry)
-  _s=20261103;
+  _s=20270157;
   const items=IMGS.map((im,i)=>{
     const ar=im.w/im.h;
     const f=0.80+rnd()*0.42;            // per-image size variation
