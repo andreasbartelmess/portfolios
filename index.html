@@ -17,7 +17,7 @@
   .tile img{display:block;width:100%;height:100%;border-radius:0;
     -webkit-user-drag:none;user-drag:none;pointer-events:none;
     box-shadow:0 1px 3px rgba(0,0,0,.07);}
-  #mark{position:fixed;left:28px;bottom:24px;z-index:1000;pointer-events:none;
+  #mark{position:fixed;left:28px;bottom:24px;z-index:1000;text-decoration:none;cursor:pointer;
     font-family:"Manrope",-apple-system,sans-serif;
     font-size:22px;font-weight:700;letter-spacing:.005em;color:#121212;
     text-transform:lowercase;mix-blend-mode:multiply;}
@@ -25,14 +25,14 @@
 </head>
 <body>
 <div id="stage"></div>
-<div id="mark">andreas bartelmess</div>
+<a id="mark" href="mailto:info@andreasbartelmess.de">andreas bartelmess</a>
 <script>
 const IMGS = [{"d":"bilder/neuer-standard-01.jpg","w":1200,"h":800},{"d":"bilder/neuer-standard-02.jpg","w":1200,"h":800},{"d":"bilder/neuer-standard-03.jpg","w":1200,"h":800},{"d":"bilder/lehnhardt-6093.jpg","w":800,"h":1200},{"d":"bilder/hugo-hower-7298.jpg","w":800,"h":1200},{"d":"bilder/portrait-bonn.jpg","w":900,"h":1200},{"d":"bilder/reddy-26.jpg","w":667,"h":1000},{"d":"bilder/reddy-27.jpg","w":1000,"h":667},{"d":"bilder/hugo-hower-riesling-achat.jpg","w":800,"h":1200},{"d":"bilder/lehnhardt-5909.jpg","w":800,"h":1200},{"d":"bilder/reddy-00.jpg","w":667,"h":1000},{"d":"bilder/reddy-01.jpg","w":1000,"h":667},{"d":"bilder/reddy-04.jpg","w":731,"h":1000},{"d":"bilder/reddy-05.jpg","w":1000,"h":676},{"d":"bilder/reddy-17.jpg","w":1000,"h":621},{"d":"bilder/reddy-18.jpg","w":717,"h":1000},{"d":"bilder/reddy-24.jpg","w":667,"h":1000},{"d":"bilder/reddy-25.jpg","w":667,"h":1000}];
 const stage=document.getElementById('stage');
 const mod=(a,n)=>((a%n)+n)%n;
 const smooth=t=>t*t*(3-2*t);
 // deterministic rng
-let _s=20270157; const rnd=()=>{_s=(_s*1664525+1013904223)&0x7fffffff;return _s/0x7fffffff;};
+let _s=20262831; const rnd=()=>{_s=(_s*1664525+1013904223)&0x7fffffff;return _s/0x7fffffff;};
 
 let BASE, PAD, W, H, base=[], pool=[], cnx, cny;
 let px=0,py=0, vx=0,vy=0, dragging=false,lastX,lastY,lastT;
@@ -46,14 +46,14 @@ function torOverlap(a,b){
 
 function pack(){
   // sizes (preserve aspect ratio; vary footprint for asymmetry)
-  _s=20270157;
+  _s=20262831;
   const items=IMGS.map((im,i)=>{
     const ar=im.w/im.h;
     const f=0.80+rnd()*0.42;            // per-image size variation
     let w,h; if(ar>=1){w=BASE*f;h=w/ar;} else {h=BASE*f;w=h*ar;}
     return {src:im.d,w,h,ar,area:w*h};
   }).sort((a,b)=>b.area-a.area);
-  let frac=0.28, grow=0;
+  let frac=0.32, grow=0;
   while(true){
     let padded=0; items.forEach(t=>padded+=(t.w+2*PAD)*(t.h+2*PAD));
     const unit=padded/frac, aspect=1.45;
@@ -96,7 +96,7 @@ function buildPool(){
 function layout(){
   const vmin=Math.min(innerWidth,innerHeight);
   BASE=Math.max(180,Math.min(330,vmin*0.245));
-  PAD=BASE*0.17;
+  PAD=BASE*0.25;
   pack(); buildPool();
 }
 
